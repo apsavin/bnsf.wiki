@@ -25,6 +25,6 @@ Then, you'll need to start two daemons.
   $ npm start
   ```
 
-If all was done right, open localhost:3000 in your browser and you'll see the index page of bem-project-stub
+If all was done right, open `localhost:3000` in your browser and you'll see the index page of bem-project-stub
 
-Feel free to remove all blocks from desktop.blocks directory and write your own.
+Feel free to remove all blocks from `desktop.blocks` directory and write your own.

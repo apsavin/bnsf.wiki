@@ -46,3 +46,5 @@
     - id: page-hello-world
     path: /hello-world
     ```
+6.
+    Add your page's block to `desktop.bundles/index/index.bemdecl.js`.

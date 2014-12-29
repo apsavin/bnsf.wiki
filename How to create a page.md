@@ -1,3 +1,7 @@
+There is an yeoman [generator](https://github.com/apsavin/generator-bnsf) for that.
+
+But under the hood:
+
 1.
     Create a page block directory. Block name must be prefixed with `page-`:
 

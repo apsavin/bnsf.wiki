@@ -20,30 +20,23 @@ But under the hood:
 
     ```javascript
     ({
-        mustDeps: ['i-page']
+        mustDeps: ['i-page'],
+        shouldDeps: [{elem: 'title'}]
     })
     ```
 
 3.
-    Create `page-hello-world.vanilla.js` file - `class` of your page.
-
-    In this super simple example we just define the title of the page:
-
-    ```javascript
-    modules.define('page-hello-world', ['i-page'], function (provide, Page) {
-        "use strict";
-        provide(Page.decl(this.name, {
-        }, {
-            _title: 'hello-world page'
-        }));
-    });
-    ```
-
-4.
     Create `page-hello-world.bemtree` file - [data-template](http://en.bem.info/technology/bemtree/v2/bemtree/) of your page.
 
     ```javascript
     block('page-hello-world').content()('Hello, world!');
+    ```
+
+4.
+    Create `page-hello-world__title.bemtree` file
+
+    ```javascript
+    block('page-hello-world'.elem('title').content()('hello-world page');
     ```
 
 5.

@@ -34,7 +34,7 @@ But under the hood:
     block('page-hello-world'.elem('title').content()('hello-world page');
     ```
 
-5.
+4.
     Add your page's route to `desktop.bundles/index/index.routing.yml`.
 
     ```yml
@@ -42,5 +42,5 @@ But under the hood:
     path: /hello-world
     ```
 
-6.
+5.
     Add your page's block to `desktop.bundles/index/index.bemdecl.js`.

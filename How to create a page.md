@@ -30,12 +30,7 @@ But under the hood:
 
     ```javascript
     block('page-hello-world').content()('Hello, world!');
-    ```
 
-4.
-    Create `page-hello-world__title.bemtree` file
-
-    ```javascript
     block('page-hello-world'.elem('title').content()('hello-world page');
     ```
 

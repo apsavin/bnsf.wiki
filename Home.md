@@ -4,9 +4,7 @@
 The quickest way to start developing using bnsf is to use [bnsf yeoman generator](https://github.com/apsavin/generator-bnsf).
 
 ```bash
-$ npm i -g yeoman
-$ npm i -g generator-bnsf
-$ npm i -g gulp
+$ npm install -g yo generator-bnsf gulp
 $ yo bnsf your-project-name
 $ cd your-project-name
 $ gulp

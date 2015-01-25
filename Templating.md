@@ -4,7 +4,7 @@ Why do you need both?
 
 In short: API server(s) produces some data -> BEMTREE produces some BEMJSON -> BEMHTML produces HTML.
 
-There is an extended version of BEMTREE in bnsf, you can use `path` and `redirect` global functions, `get` BEMContext method and `route` BEMContext property. Of course, "global" means "global in bemtree templates only". Also, you `js` mode added for BEMTREE.
+There is an extended version of BEMTREE in bnsf, you can use `path` and `redirect` global functions, `get` BEMContext method and `route` BEMContext property. Of course, "global" means "global in bemtree templates only". Also, `js` mode added for BEMTREE.
 
 It's better to explain with example.
 

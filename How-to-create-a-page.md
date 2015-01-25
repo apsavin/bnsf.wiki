@@ -31,7 +31,7 @@ $ touch desktop.blocks/page-hello-world/page-hello-world.deps.js
 ```javascript
 block('page-hello-world').content()('Hello, world!');
 
-block('page-hello-world'.elem('title').content()('hello-world page');
+block('page-hello-world').elem('title').content()('hello-world page');
 ```
 
 4.

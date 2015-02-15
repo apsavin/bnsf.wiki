@@ -48,3 +48,20 @@ sub_domain: sub
 ```
 
 Note: `index.parameters.yml` must be in your `.gitignore` file.
+
+There is also possibility to change port of the application (default is `3000`) and host of the static server (default is `localhost:8080`). You should create `desktop.bundles/index/index.config.node.yml` with the following content: 
+
+```yaml
+app-kernel: // name of a block you want to configure
+  port: %port% // parameters for the block
+  staticHost: %static_host%
+```
+
+Of course, you'll need to add appropriate lines to the `index.parameters.dist.yml`:
+
+```yaml
+port: 3000
+static_host: localhost:8080
+```
+
+Note: after creating `desktop.bundles/index/index.config.node.yml` you'll need to clean the cache of `bem-tools`: `bem make -m clean && bem make` or, if you use `gulpfile`, generated with [generator-bnsf](https://github.com/apsavin/generator-bnsf): `gulp clean && gulp`.

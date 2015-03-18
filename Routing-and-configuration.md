@@ -49,7 +49,7 @@ host: example.dev
 sub_domain: sub
 ```
 
-### How to adjust parameters for environment
+## How to adjust parameters for environment
 
 `index.parameters.dist.yml` should contain parameters, convenient for all developers.
 
@@ -62,7 +62,7 @@ sub_domain: sub
 
 Note: `index.parameters.yml` must be in your `.gitignore` file.
 
-### Custom URL for API and static servers
+## Custom URL for API and static servers
 
 There is also possibility to change port of the application (default is `3000`) and host of the static server (default is `localhost:8080`). You should create `desktop.bundles/index/index.config.node.yml` with the following content: 
 
@@ -80,3 +80,53 @@ static_host: localhost:8080
 ```
 
 *Note:* after creating `desktop.bundles/index/index.config.node.yml` you'll need to clean the cache of `bem-tools`: `bem make -m clean && bem make` or, if you use `gulpfile`, generated with [generator-bnsf](https://github.com/apsavin/generator-bnsf): `gulp clean && gulp`.
+
+## How to generate URL from BEMTREE
+
+### Query to API
+
+The first thing you should always remember is you should not use any URLs. If you just want to get some data from API it's enough to pass only route and parameters to `get` function provided by `bnsf` like this:
+
+```js
+block('user').content()(function () {
+    return this.get('login', {
+        some: 'login params'
+    }, function (data) {
+        // do something great
+    });
+});
+```
+
+where `login` is a route id described in `desktop.bundles/index/index.routing.yml` as mentioned above and hash `{some: 'login params'}` is parameters for URL generation.
+
+### URL for link
+
+Another useful thing is if you want to generate an URL you can use `path` function. For example let's create a link to main page:
+
+```js
+block('logo').content()(function(){
+  return {
+    block: 'link',
+    url: path('page-main'),
+    content: 'My awesome service'
+  };
+})
+```
+
+you can pass parameters for route as second argument for `path` function as well.
+
+## How to generate URL from JavaScript
+
+Sometimes you need an URL in JavaScript. You can generate it using the `app-router-base` block which is provide an instance of [router-base](https://github.com/apsavin/router-base). Let's write a piece of client JavaScript for `user` block in the file `user.browser.js`
+
+```js
+modules.define('user', ['jquery', 'app-router-base'] function (provide, $, router) {
+  provide({
+    create: function () {
+      $.ajax(router.generate('create-user', {
+        userName: 'Andrew'
+      }), ...);
+    }
+  });
+});
+```

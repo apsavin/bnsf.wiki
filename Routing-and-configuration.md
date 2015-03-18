@@ -1,5 +1,12 @@
 bnsf uses [router-base](https://github.com/apsavin/router-base/) internally. 
-There are two routing files, `desktop.bundles/index/index.routing.yml` and `desktop.bundles/index/index.api.routing.yml`, each contains routes in the following format:
+
+## Difference between App routing and API routing
+
+There are two routing files: 
+* `desktop.bundles/index/index.routing.yml`
+* `desktop.bundles/index/index.api.routing.yml` 
+
+each contains routes in the following format:
 
 ```yaml
 - id: page-index
@@ -12,7 +19,9 @@ Routes from `index.api.routing.yml` are available only on the server, it's the r
 
 There is a [description](https://github.com/apsavin/router-base#all-possible-routes-parameters) of all possible routes parameters.
 
-Yet another example:
+## Examples
+
+### How you can use parameters in the routes
 
 ```yaml
 - id: page-2
@@ -21,6 +30,8 @@ Yet another example:
   defaults: {format: json}
   requirements: {format: json|html}
 ```
+
+### Placeholders
 
 In order to avoid duplication in routing configuration files, there is possibility to use `%placeholders%`:
 
@@ -38,7 +49,9 @@ host: example.dev
 sub_domain: sub
 ```
 
-`index.parameters.dist.yml` should contain parameters, convinient for all developers.
+### How to adjust parameters for environment
+
+`index.parameters.dist.yml` should contain parameters, convenient for all developers.
 
 If somebody wants to use another parameters (host, for example, or you need different hosts for different environments, such as development and production), you can create `index.parameters.yml`:
 
@@ -48,6 +61,8 @@ sub_domain: sub
 ```
 
 Note: `index.parameters.yml` must be in your `.gitignore` file.
+
+### Custom URL for API and static servers
 
 There is also possibility to change port of the application (default is `3000`) and host of the static server (default is `localhost:8080`). You should create `desktop.bundles/index/index.config.node.yml` with the following content: 
 
@@ -64,4 +79,4 @@ port: 3000
 static_host: localhost:8080
 ```
 
-Note: after creating `desktop.bundles/index/index.config.node.yml` you'll need to clean the cache of `bem-tools`: `bem make -m clean && bem make` or, if you use `gulpfile`, generated with [generator-bnsf](https://github.com/apsavin/generator-bnsf): `gulp clean && gulp`.
+*Note:* after creating `desktop.bundles/index/index.config.node.yml` you'll need to clean the cache of `bem-tools`: `bem make -m clean && bem make` or, if you use `gulpfile`, generated with [generator-bnsf](https://github.com/apsavin/generator-bnsf): `gulp clean && gulp`.

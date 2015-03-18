@@ -39,7 +39,7 @@ block('page-hello-world').elem('title').content()('hello-world page');
 
 ```yml
 - id: page-hello-world
-path: /hello-world
+  path: /hello-world
 ```
 
 5.
